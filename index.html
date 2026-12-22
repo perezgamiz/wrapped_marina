@@ -2,339 +2,63 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Nuestro año juntos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12041c">
+<link rel="icon" href="data:,">
+<title>Marina y Dani · 2026</title>
 <style>
-/* VOICE: tierna y juguetona, como un resumen anual hecho a mano.
-   IDEA: historias que se pasan con el dedo; cada pantalla es una "tarjeta" de un color plano.
-   PICTURE: la mariposa (su símbolo) aleteando, cifras enormes, listas numeradas.
-   COLOUR: ciruela profundo, rosa chicle, oro cálido, lila; tinta crema u oscura según el fondo.
-   TYPE: Fraunces para títulos y números, Manrope para el texto. LAYOUT: una tarjeta 9:16 centrada. */
-:root{color-scheme:dark;--plum:#2a0f2e;--wine:#4a1a4f;--rose:#ff5f97;--pink:#ffb3cf;--gold:#ffd27a;--lilac:#c9a7ff;--cream:#fff4f8;--ink:#2a0f2e}
-*{box-sizing:border-box;min-width:0;margin:0}
-html,body{height:100%}
-body{background:#160716;color:var(--cream);font:16px/1.5 Manrope,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
-h1,h2,.big{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.02;text-wrap:balance}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:Fraunces;font-weight:900;src:url(fonts/fraunces900.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;src:url(fonts/spacemono700.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#12041c;overflow:hidden;overscroll-behavior:none;scrollbar-width:none;-webkit-text-size-adjust:100%}html.on{overflow:hidden auto}html::-webkit-scrollbar{display:none}
+body{background:#12041c;color:#fff4e6;font:600 15px/1.4 Manrope,system-ui,sans-serif}
+#big,#small{position:fixed;top:0;width:0;visibility:hidden;pointer-events:none;height:100vh}#big{height:100lvh}#small{height:100svh}
+#stage{position:fixed;top:0;left:50%;transform:translateX(-50%);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0 0 auto;height:100vh;height:100dvh;pointer-events:none}
+#top{position:absolute;inset:calc(env(safe-area-inset-top) + 2px) 10px auto;opacity:0;transition:opacity .4s}
+.on #top{opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto}
+#bars{display:flex}#bars button{flex:1 1 0;padding:11px 1.5px;min-width:0}#bars i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.36);overflow:hidden;box-shadow:0 0 5px rgba(20,0,30,.25)}#bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+#row{display:flex;align-items:center;margin-top:-9px}
+#cap{font-size:13px;font-weight:800;text-shadow:0 1px 6px rgba(20,0,30,.55);margin-right:auto;padding-left:2px}
+.ic{width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 1px 4px rgba(20,0,30,.5));transition:opacity .2s}.ic:disabled{opacity:.3}.ic svg{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#mute{margin-right:-8px}#mute .x{display:none}.muted #mute .x{display:block}.muted #mute .w{display:none}
+#hint{position:absolute;white-space:nowrap;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,16px);opacity:0;transition:opacity .45s,transform .45s;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:15px;padding:10px 20px 8px;border-radius:30px;background:rgba(30,6,44,.62)}
+.hint #hint{opacity:1;transform:translate(-50%,0)}#hint svg{animation:up 1.3s ease-in-out infinite;fill:none;stroke:#ffc857;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes up{0%{transform:translateY(5px);opacity:.2}50%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+#start{position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 28px calc(env(safe-area-inset-bottom) + 8vh);text-align:center;background:linear-gradient(transparent 38%,rgba(18,4,28,.88));transition:opacity .5s,visibility 0s .5s}
+.on #start{opacity:0;visibility:hidden;pointer-events:none}
+h1{font:900 40px/1.02 Fraunces,Georgia,serif;text-wrap:balance}
+#start p{max-width:28ch;opacity:.88}
+.btn{min-height:56px;padding:0 34px;border-radius:40px;background:#ffc857;color:#2a0f2e;font-weight:800;font-size:18px;box-shadow:0 10px 30px rgba(255,120,120,.35)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}.btn:focus-visible{border-radius:40px}
+#go{position:relative;overflow:hidden;width:250px}#load{position:absolute;inset:0;background:rgba(255,255,255,.45);transform:scaleX(0);transform-origin:left}.ready #load{display:none}#go span{position:relative}
+#go .r{display:none}.ready #go .r{display:inline}.ready #go .l{display:none}
+#again{min-height:46px;padding:0 26px;font-size:16px}#end{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 10px);text-align:center;opacity:0;visibility:hidden;transition:opacity .5s}.end #end{opacity:1;visibility:visible}
+#fail{display:none}.fail #fail{display:block}.fail #go{display:none}
+#lost{position:fixed;inset:0;display:none;place-content:center;justify-items:center;gap:16px;text-align:center;background:#12041c;padding:28px}.lost #lost{display:grid}
+@media(prefers-reduced-motion:reduce){#hint svg{animation:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="wa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2d8"/><stop offset="1" stop-color="#ff5f97"/></linearGradient>
-    <linearGradient id="wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7ad"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>
-    <symbol id="bf" viewBox="0 0 200 200">
-      <g class="wl"><path d="M98 100C70 40 18 30 22 70c3 28 38 34 76 30Z" fill="url(#wa)"/><path d="M98 104c-32 4-64 28-46 52 18 20 40-16 46-52Z" fill="url(#wb)"/></g>
-      <g class="wr"><path d="M102 100c28-60 80-70 76-30-3 28-38 34-76 30Z" fill="url(#wa)"/><path d="M102 104c32 4 64 28 46 52-18 20-40-16-46-52Z" fill="url(#wb)"/></g>
-      <rect x="96" y="70" width="8" height="78" rx="4" fill="#3a1236"/>
-      <path d="M98 72Q88 52 80 46M102 72q10-20 18-26" stroke="#3a1236" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
-
-<style>
-.story{position:relative;width:min(100vw,440px);height:min(100dvh,880px);overflow:hidden;user-select:none;cursor:pointer;touch-action:manipulation}
-@media(min-width:480px){.story{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
-.bars{position:absolute;inset:12px 12px auto;display:flex;gap:4px;z-index:5}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff;transition:width .35s ease}
-.bars i.done b{width:100%}
-.slide{position:absolute;inset:0;padding:56px 26px 34px;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
-.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
-.kick{font-size:15px;font-weight:700;opacity:.85}
-.big{font-size:clamp(64px,22vw,128px);letter-spacing:-.02em}
-h2{font-size:clamp(34px,10vw,48px)}
-.sub{font-size:17px;max-width:30ch;opacity:.9}
-.fill{position:absolute;left:26px;bottom:16px;font-size:13px;opacity:.6}
-.dark{color:var(--ink)}
-.bfm{width:clamp(150px,52vw,230px);height:auto;aspect-ratio:1;align-self:center;filter:drop-shadow(0 16px 36px rgba(255,95,151,.4))}
-.wl,.wr{transform-box:fill-box;animation:flap 1.5s ease-in-out infinite}
-.wl{transform-origin:right center}.wr{transform-origin:left center}
-@keyframes flap{50%{transform:scaleX(.35)}}
-.rise{opacity:0;transform:translateY(16px)}
-.on .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*.12s + .15s)}
-@keyframes rise{to{opacity:1;transform:none}}
-.hint{position:absolute;bottom:22px;right:26px;font-size:14px;opacity:.7;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(6px)}}
-</style>
-<style>
-.ph{background:rgba(255,255,255,.22);border:1.5px dashed currentColor;border-radius:8px;padding:0 6px;white-space:nowrap}
-.big .ph,h1 .ph{white-space:normal}
-.dark .ph{background:rgba(42,15,46,.08)}
-.pic{position:relative;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;padding:10px}
-.dark .pic{border-color:rgba(42,15,46,.4);background:rgba(42,15,46,.07)}
-.pic.has{border:0;padding:0}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pic.hero{height:min(38dvh,300px)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.duo .pic{aspect-ratio:3/4}
-.duo b{display:block;font:800 22px/1.1 Fraunces,Georgia,serif;margin-top:8px}
-.duo small{font-size:13px;opacity:.85}
-.bars2{display:grid;gap:14px}
-.bars2 .row b{display:block;font-size:17px}
-.bars2 .row small{font-size:13px;opacity:.8}
-.bars2 .track{height:12px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
-.bars2 .track i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .3s}
-.on .bars2 .track i{width:var(--w)}
-.tag{align-self:flex-start;background:var(--ink);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
-.dark .tag{background:var(--ink)}
-</style>
-<style>
-.list{list-style:none;padding:0;display:grid;gap:12px}
-.list li{display:grid;grid-template-columns:2.4ch 1fr;gap:12px;align-items:baseline}
-.list .n{font:800 30px/1 Fraunces,Georgia,serif}
-.list b{display:block;font-size:20px;line-height:1.2}
-.list small{display:block;font-size:14px;opacity:.8}
-.list li:first-child b{font-size:26px}
-</style>
-<style>
-.days{display:grid;gap:12px}
-.day{background:rgba(255,255,255,.55);border-radius:16px;padding:14px 16px}
-.day .d{font:800 22px/1.1 Fraunces,Georgia,serif}
-.day p{font-size:15px;margin-top:4px}
-</style>
-<style>
-.disc{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;align-self:center;background:repeating-radial-gradient(circle,#1b0a1c 0 2px,#2c122e 2px 5px);display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:spin 6s linear infinite}
-.disc div{width:38%;aspect-ratio:1;border-radius:50%;background:var(--rose);display:grid;place-items:center}
-.disc svg{width:72%;height:72%}
-@keyframes spin{to{transform:rotate(360deg)}}
-</style>
-<style>
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{background:rgba(42,15,46,.08);border-radius:16px;padding:16px}
-.stat .v{font:800 clamp(34px,11vw,48px)/1 Fraunces,Georgia,serif}
-.stat p{font-size:14px;margin-top:6px}
-</style>
-<style>
-.badge{align-self:flex-start;border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-.traits{display:grid;gap:10px;padding-left:20px}
-.traits li{font-size:17px}
-</style>
-<style>
-.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.photos .pic{aspect-ratio:3/4;border-radius:12px;font-size:13px}
-.photos .pic:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-</style>
-<main class="story" id="story" aria-live="polite">
-  <div class="bars" id="bars"></div>
-
-  <!-- 1 Portada -->
-  <section class="slide" style="background:radial-gradient(120% 80% at 50% 25%,#5a2160 0%,var(--plum) 62%,#170818 100%)">
-    <svg class="bfm rise"><use href="#bf"/></svg>
-    <p class="kick rise" style="--d:1">8 de diciembre · Feliz aniversario</p>
-    <h1 class="big rise" style="--d:2;font-size:clamp(56px,17vw,96px)">Nuestro Wrapped 2026</h1>
-    <p class="sub rise" style="--d:3">Un año juntos, resumido con datos (más o menos fiables).</p>
-    <span class="hint">Toca para empezar →</span>
-  </section>
-
-  <!-- 2 Días juntos -->
-  <section class="slide" style="background:var(--rose)">
-    <p class="kick rise">Desde aquel 8 de diciembre llevamos juntos…</p>
-    <p class="big rise" style="--d:1"><span class="count" id="days">0</span></p>
-    <h2 class="rise" style="--d:2">días</h2>
-    <p class="sub rise" style="--d:3">Eso son más de <b><span class="count" id="hours">0</span> horas</b>. Y no me sobra ni una.</p>
-  </section>
-
-  <!-- 3 Top viajes -->
-  <section class="slide" style="background:var(--wine)">
-    <p class="tag rise">TUS DESTINOS MÁS ESCUCHADOS</p>
-    <h2 class="rise" style="--d:1">Top viajes 2026</h2>
-    <ol class="list">
-      <li class="rise" style="--d:2"><span class="n">1</span><span><b>Cadaqués</b><small>Donde empezó todo</small></span></li>
-      <li class="rise" style="--d:3"><span class="n">2</span><span><b>Venecia</b><small><span class="ph">[una frase]</span></small></span></li>
-      <li class="rise" style="--d:4"><span class="n">3</span><span><b>Andorra</b><small><span class="ph">[una frase]</span></small></span></li>
-      <li class="rise" style="--d:5"><span class="n">4</span><span><b>Madrid</b><small>Solo para ver a Bad Bunny. Y valió la pena.</small></span></li>
-      <li class="rise" style="--d:6"><span class="n">5</span><span><b>Tamarit · Altafulla</b><small>Nuestro clásico de siempre</small></span></li>
-    </ol>
-    <span class="fill">Falta: orden real y frases</span>
-  </section>
-
-  <!-- 4 Cadaqués -->
-  <section class="slide dark" style="background:var(--gold)">
-    <p class="kick rise">Viaje nº 1 · Todo empezó en…</p>
-    <div class="pic hero rise" style="--d:1" data-img="fotos/cadaques.jpg">📷 Foto de Cadaqués</div>
-    <h1 class="big rise" style="--d:2;font-size:clamp(56px,17vw,96px)">Cadaqués</h1>
-    <p class="sub rise" style="--d:3">Una pregunta, un sí y una mariposa que todavía no ha dejado de volar.</p>
-  </section>
-
-  <!-- 5 Venecia -->
-  <section class="slide" style="background:linear-gradient(180deg,#2d3f7a,#1a1f4a)">
-    <p class="kick rise">Destino internacional del año</p>
-    <div class="pic hero rise" style="--d:1" data-img="fotos/venecia.jpg">📷 Foto de Venecia</div>
-    <h1 class="big rise" style="--d:2;font-size:clamp(56px,17vw,96px)">Venecia</h1>
-    <p class="sub rise" style="--d:3"><span class="ph">[anécdota o frase de Venecia]</span></p>
-    <span class="fill">Falta: foto y frase</span>
-  </section>
-
-  <!-- 6 Andorra -->
-  <section class="slide dark" style="background:#bfe3ff">
-    <p class="kick rise">Modo montaña activado</p>
-    <div class="pic hero rise" style="--d:1" data-img="fotos/andorra.jpg">📷 Foto de Andorra</div>
-    <h1 class="big rise" style="--d:2;font-size:clamp(56px,17vw,96px)">Andorra</h1>
-    <p class="sub rise" style="--d:3"><span class="ph">[anécdota o frase de Andorra]</span></p>
-    <span class="fill">Falta: foto y frase</span>
-  </section>
-
-  <!-- 7 Conciertos -->
-  <section class="slide" style="background:#111">
-    <p class="tag rise">TUS ARTISTAS TOP… EN DIRECTO</p>
-    <h2 class="rise" style="--d:1">Conciertos del año</h2>
-    <div class="duo">
-      <div class="rise" style="--d:2"><div class="pic" data-img="fotos/badbunny.jpg">📷 Bad Bunny</div><b>Bad Bunny</b><small>Madrid · viaje expreso</small></div>
-      <div class="rise" style="--d:3"><div class="pic" data-img="fotos/melendi.jpg">📷 Melendi</div><b>Melendi</b><small><span class="ph">[dónde · frase]</span></small></div>
-    </div>
-    <p class="sub rise" style="--d:4">Minutos gritando canciones: <b><span class="ph">[X]</span></b>. Voz al día siguiente: 0.</p>
-    <span class="fill">Falta: fotos y datos de Melendi</span>
-  </section>
-
-  <!-- 8 Tamarit / Altafulla -->
-  <section class="slide dark" style="background:#9fe0c8">
-    <p class="tag rise">TU CANCIÓN EN BUCLE</p>
-    <div class="pic hero rise" style="--d:1" data-img="fotos/tamarit.jpg">📷 Foto de Tamarit o Altafulla</div>
-    <h1 class="big rise" style="--d:2;font-size:clamp(48px,14vw,80px)">Tamarit · Altafulla</h1>
-    <p class="sub rise" style="--d:3">Los dos ya veníamos aquí antes de conocernos. Ahora lo escuchamos a dúo.</p>
-    <span class="fill">Falta: foto (y nº de escapadas si lo sabes)</span>
-  </section>
-
-  <!-- 9 Restaurantes -->
-  <section class="slide dark" style="background:var(--pink)">
-    <p class="tag rise">TOP RESTAURANTES</p>
-    <h2 class="rise" style="--d:1">Lo que más hemos repetido</h2>
-    <ol class="list">
-      <li class="rise" style="--d:2"><span class="n">1</span><span><b><span class="ph">[Restaurante 1]</span></b><small><span class="ph">[qué pedimos siempre]</span></small></span></li>
-      <li class="rise" style="--d:3"><span class="n">2</span><span><b><span class="ph">[Restaurante 2]</span></b><small><span class="ph">[frase]</span></small></span></li>
-      <li class="rise" style="--d:4"><span class="n">3</span><span><b><span class="ph">[Restaurante 3]</span></b><small><span class="ph">[frase]</span></small></span></li>
-      <li class="rise" style="--d:5"><span class="n">4</span><span><b><span class="ph">[Restaurante 4]</span></b><small><span class="ph">[frase]</span></small></span></li>
-      <li class="rise" style="--d:6"><span class="n">5</span><span><b><span class="ph">[Restaurante 5]</span></b><small><span class="ph">[frase]</span></small></span></li>
-    </ol>
-    <span class="fill">Falta: tu selección</span>
-  </section>
-
-  <!-- 10 Mercadona -->
-  <section class="slide" style="background:#0a7a3e">
-    <p class="tag rise" style="background:#ffd200;color:#0a3d20">TU PODCAST MÁS ESCUCHADO</p>
-    <p class="kick rise" style="--d:1">Nuestro destino más visitado no fue Venecia. Fue…</p>
-    <h1 class="big rise" style="--d:2;font-size:clamp(54px,16vw,92px)">Mercadona</h1>
-    <div class="grid" style="--d:3">
-      <div class="stat rise" style="--d:3;background:rgba(255,255,255,.12)"><span class="v"><span class="ph">[X]</span></span><p>visitas «solo a por una cosa»</p></div>
-      <div class="stat rise" style="--d:4;background:rgba(255,255,255,.12)"><span class="v" style="font-size:22px"><span class="ph">[producto]</span></span><p>tu canción en repeat del carrito</p></div>
-    </div>
-    <span class="fill">Falta: la broma buena</span>
-  </section>
-
-  <!-- 11 Enfados = géneros -->
-  <section class="slide" style="background:var(--wine)">
-    <p class="tag rise">TUS GÉNEROS DEL AÑO</p>
-    <h2 class="rise" style="--d:1">Nuestros enfados, por temas</h2>
-    <div class="bars2">
-      <div class="row rise" style="--d:2"><b><span class="ph">[tema 1]</span></b><small><span class="ph">[X]</span> enfados · el número 1 indiscutible</small><div class="track"><i style="--w:92%"></i></div></div>
-      <div class="row rise" style="--d:3"><b><span class="ph">[tema 2]</span></b><small><span class="ph">[X]</span> enfados</small><div class="track"><i style="--w:64%"></i></div></div>
-      <div class="row rise" style="--d:4"><b><span class="ph">[tema 3]</span></b><small><span class="ph">[X]</span> enfados</small><div class="track"><i style="--w:41%"></i></div></div>
-      <div class="row rise" style="--d:5"><b><span class="ph">[tema 4]</span></b><small><span class="ph">[X]</span> enfados</small><div class="track"><i style="--w:18%"></i></div></div>
-    </div>
-    <p class="sub rise" style="--d:6">Tiempo medio hasta la reconciliación: <b><span class="ph">[X] min</span></b></p>
-    <span class="fill">Falta: temas y cifras</span>
-  </section>
-
-  <!-- 12 Cifras humorísticas -->
-  <section class="slide dark" style="background:var(--gold)">
-    <h2 class="rise">El año en cifras</h2>
-    <div class="grid">
-      <div class="stat rise" style="--d:1"><span class="v"><span class="ph">[X]</span></span><p>veces «¿qué cenamos?»</p></div>
-      <div class="stat rise" style="--d:2"><span class="v"><span class="ph">[X]</span></span><p><span class="ph">[estadística 2]</span></p></div>
-      <div class="stat rise" style="--d:3"><span class="v"><span class="ph">[X]</span></span><p><span class="ph">[estadística 3]</span></p></div>
-      <div class="stat rise" style="--d:4"><span class="v"><span class="ph">[X]</span></span><p><span class="ph">[estadística 4]</span></p></div>
-    </div>
-    <span class="fill">Falta: cifras (y temas si quieres otros)</span>
-  </section>
-
-  <!-- 13 Canción del año -->
-  <section class="slide" style="background:linear-gradient(180deg,#3a1236,var(--plum))">
-    <p class="kick rise">Nuestra canción del año</p>
-    <div class="disc rise" style="--d:1"><div><svg><use href="#bf"/></svg></div></div>
-    <h2 class="rise" style="--d:2"><span class="ph">[Título]</span></h2>
-    <p class="sub rise" style="--d:3"><span class="ph">[Artista]</span> · sonó tantas veces que ya ni contamos</p>
-    <span class="fill">Falta: canción</span>
-  </section>
-
-  <!-- 14 Tipo de novia -->
-  <section class="slide" style="background:var(--rose)">
-    <p class="kick rise">Tu tipo de novia 2026</p>
-    <h1 class="big rise" style="--d:1;font-size:clamp(48px,14vw,76px)">La Mariposa <span class="ph">[Exploradora]</span></h1>
-    <ul class="traits rise" style="--d:2">
-      <li><span class="ph">[rasgo 1]</span></li>
-      <li><span class="ph">[rasgo 2]</span></li>
-      <li><span class="ph">[rasgo 3]</span></li>
-    </ul>
-    <span class="badge rise" style="--d:3">Top 0,01% de novias del mundo</span>
-    <span class="fill">Falta: nombre y rasgos</span>
-  </section>
-
-  <!-- 15 Fotos -->
-  <section class="slide" style="background:var(--plum)">
-    <h2 class="rise">Nuestro año en fotos</h2>
-    <div class="photos rise" style="--d:1" id="photos"></div>
-    <span class="fill">Falta: 6 fotos</span>
-  </section>
-
-  <!-- 16 Final -->
-  <section class="slide" style="background:radial-gradient(120% 90% at 50% 100%,var(--rose) 0%,#7a2a6a 45%,var(--plum) 100%)">
-    <svg class="bfm rise" style="width:clamp(110px,36vw,160px)"><use href="#bf"/></svg>
-    <h2 class="rise" style="--d:1">Y esto solo ha sido el primer año.</h2>
-    <p class="sub rise" style="--d:2">Gracias por cada plan, cada viaje y cada día normal que contigo deja de serlo. Te quiero.</p>
-    <p class="tag rise" style="--d:3;background:var(--cream);color:var(--plum)">PRÓXIMO LANZAMIENTO: PARÍS 🇫🇷</p>
-    <p class="kick rise" style="--d:4">— Dani 🦋</p>
-    <span class="hint" style="animation:none">Toca para verlo otra vez ↺</span>
-  </section>
+<div id="track"></div><div id="big"></div><div id="small"></div>
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <div id="ui">
+    <div id="top"><div id="bars"></div><div id="row"><span id="cap"></span>
+      <button class="ic" id="prev" aria-label="Apartado anterior"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="ic" id="next" aria-label="Apartado siguiente"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="ic" id="mute" aria-label="Silenciar"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="#fff"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div></div>
+    <div id="hint"><svg width="26" height="22" viewBox="0 0 26 22"><path d="m5 11 8-7 8 7M5 19l8-7 8 7"/></svg><span>Desliza hacia arriba</span></div>
+    <div id="end"><button class="btn" id="again">Verlo otra vez</button></div>
+  </div>
+  <div id="start"><h1>Marina, esto es nuestro año</h1><p>Sube el volumen y ve deslizando. Si paras, se para contigo.</p><button class="btn" id="go"><i id="load"></i><span class="l">Cargando…</span><span class="r">Toca para empezar</span></button><p id="fail">Este navegador no puede con el 3D. Prueba con Safari o Chrome actualizados.</p></div>
 </main>
-
-<script>
-{
-  const tones=["#ffb3cf","#ffd27a","#c9a7ff","#ff8fb8","#ffe7ad","#e3d0ff"];
-  document.getElementById('photos').innerHTML=tones.map((c,i)=>`<div class="pic" data-img="fotos/foto${i+1}.jpg" style="background:${c};color:var(--ink)">📷 ${i+1}</div>`).join('');
-  document.querySelectorAll('.pic[data-img]').forEach(p=>{
-    const im=new Image();
-    im.onload=()=>{p.textContent='';p.appendChild(im);p.classList.add('has')};
-    im.alt='';im.src=p.dataset.img;
-  });
-
-  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const together=Math.max(0,Math.round((today-new Date(2025,11,8))/864e5));
-  document.getElementById('days').dataset.to=together;
-  document.getElementById('hours').dataset.to=together*24;
-
-  const story=document.getElementById('story'), slides=[...story.querySelectorAll('.slide')], bars=document.getElementById('bars');
-  bars.innerHTML=slides.map(()=>'<i><b></b></i>').join('');
-  const segs=[...bars.children];
-  const fmt=n=>n.toLocaleString('es-ES');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countUp(el){
-    const to=+el.dataset.to||0;
-    if(reduce){el.textContent=fmt(to);return}
-    const t0=performance.now(), dur=1300;
-    const step=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};
-    requestAnimationFrame(step);
-  }
-  let cur=0;
-  function show(i){
-    cur=(i+slides.length)%slides.length;
-    slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
-    segs.forEach((s,k)=>s.classList.toggle('done',k<=cur));
-    slides[cur].querySelectorAll('.count').forEach(countUp);
-  }
-  story.addEventListener('click',e=>{
-    const r=story.getBoundingClientRect();
-    if(e.clientX-r.left<r.width*.3&&cur>0)show(cur-1);else show(cur+1);
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1)}
-    if(e.key==='ArrowLeft')show(Math.max(0,cur-1));
-  });
-  show(0);
-}
-</script>
+<div id="lost"><p>El móvil se ha quedado sin aire un momento.</p><button class="btn" id="re">Seguir por donde iba</button></div>
+<script>const VER='3',FOTOS=['badbunny','badbunny2','cara1','cara2','cara3','cara4','mosaico'];</script>
+<script src="film.js?v=3"></script>
 </body>
 </html>
