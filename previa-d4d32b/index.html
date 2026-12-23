@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12041c">
+<link rel="icon" href="data:,">
+<title>Marina y Dani · 2026</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:900;src:url(fonts/fraunces900.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;src:url(fonts/spacemono700.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#12041c;overflow:hidden;overscroll-behavior:none;scrollbar-width:none;-webkit-text-size-adjust:100%}html.on{overflow:hidden auto}html.on.quieto{overflow:hidden}.quieto #stage,.quieto #gl{touch-action:none}html::-webkit-scrollbar{display:none}
+body{background:#12041c;color:#fff4e6;font:600 15px/1.4 Manrope,system-ui,sans-serif}
+#big,#small{position:fixed;top:0;width:0;visibility:hidden;pointer-events:none;height:100vh}#big{height:100lvh}#small{height:100svh}
+#stage{position:fixed;top:0;left:50%;transform:translateX(-50%);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0 0 auto;height:100vh;height:100dvh;pointer-events:none}
+#top{position:absolute;inset:calc(env(safe-area-inset-top) + 2px) 10px auto;opacity:0;transition:opacity .4s}
+.on #top{opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;pointer-events:auto}
+#bars{display:flex}#bars button{flex:1 1 0;padding:11px 1.5px;min-width:0}#bars i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.36);overflow:hidden;box-shadow:0 0 5px rgba(20,0,30,.25)}#bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+#row{display:flex;align-items:center;margin-top:-9px}
+#cap{font-size:13px;font-weight:800;text-shadow:0 1px 6px rgba(20,0,30,.55);margin-right:auto;padding-left:2px}
+.ic{width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 1px 4px rgba(20,0,30,.5));transition:opacity .2s}.ic:disabled{opacity:.3}.ic svg{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#mute{margin-right:-8px}#mute .x{display:none}.muted #mute .x{display:block}.muted #mute .w{display:none}
+#hint{position:absolute;white-space:nowrap;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,16px);opacity:0;transition:opacity .45s,transform .45s;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:15px;padding:10px 20px 8px;border-radius:30px;background:rgba(30,6,44,.62)}
+.hint #hint{opacity:1;transform:translate(-50%,0)}#hint svg{animation:up 1.3s ease-in-out infinite;fill:none;stroke:#ffc857;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes up{0%{transform:translateY(5px);opacity:.2}50%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+#start{position:fixed;inset:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 28px calc(env(safe-area-inset-bottom) + 8vh);text-align:center;background:linear-gradient(transparent 38%,rgba(18,4,28,.88));transition:opacity .5s,visibility 0s .5s}
+.on #start{opacity:0;visibility:hidden;pointer-events:none}
+h1{font:900 40px/1.02 Fraunces,Georgia,serif;text-wrap:balance}
+#start p{max-width:28ch;opacity:.88}
+.btn{min-height:56px;padding:0 34px;border-radius:40px;background:#ffc857;color:#2a0f2e;font-weight:800;font-size:18px;box-shadow:0 10px 30px rgba(255,120,120,.35)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}.btn:focus-visible{border-radius:40px}
+#go{position:relative;overflow:hidden;width:250px}#load{position:absolute;inset:0;background:rgba(255,255,255,.45);transform:scaleX(0);transform-origin:left}.ready #load{display:none}#go span{position:relative}
+#go .r{display:none}.ready #go .r{display:inline}.ready #go .l{display:none}
+#again{min-height:46px;padding:0 26px;font-size:16px}#end{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 10px);text-align:center;opacity:0;visibility:hidden;transition:opacity .5s}.end #end{opacity:1;visibility:visible}
+#fail{display:none}.fail #fail{display:block}.fail #go{display:none}
+#lost{position:fixed;inset:0;display:none;place-content:center;justify-items:center;gap:16px;text-align:center;background:#12041c;padding:28px}.lost #lost{display:grid}
+.jugando #top{opacity:0;visibility:hidden}
+#zona{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 14px);display:grid;justify-items:center;gap:6px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .35s,visibility .35s;font-weight:800;text-shadow:0 1px 8px rgba(0,30,20,.8)}.zona #zona{opacity:1;visibility:visible;transform:none}#jugar{min-width:210px}
+#juego{display:none}.jugando #juego{display:block}
+#marca{position:absolute;inset:calc(env(safe-area-inset-top) + 10px) 14px auto;display:flex;justify-content:space-between;align-items:center}#golpes{font:900 24px/1 Fraunces,Georgia,serif;padding:11px 18px;border-radius:30px;background:rgba(8,46,32,.78)}#salir{min-height:46px;padding:0 20px;border-radius:30px;background:rgba(8,46,32,.78);font-weight:800;font-size:16px}
+#aviso{position:absolute;inset:calc(env(safe-area-inset-top) + 66px) 16px auto;pointer-events:none;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}#aviso.ve{opacity:1;transform:none}#aviso div{display:inline-block;padding:12px 22px 13px;border-radius:26px;background:rgba(8,46,32,.84)}#av{display:block;font:900 21px/1.15 Fraunces,Georgia,serif;color:#ffd98a}#av2{font-weight:700}#av2:empty{display:none}
+#finj{position:absolute;inset:auto 16px calc(env(safe-area-inset-bottom) + 24px);display:none;justify-items:center;gap:12px;padding:20px 16px 18px;border-radius:30px;background:rgba(8,46,32,.9);text-align:center}.hecho #finj{display:grid}#ft{font:900 34px/1.05 Fraunces,Georgia,serif;color:#ffd98a}#fp{font-weight:700;font-size:17px;margin-top:-6px}#finj div{display:flex;gap:10px}#finj .btn{min-height:50px;padding:0 24px;font-size:17px;box-shadow:none}#otra{background:#fff4e6}
+#previa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px;margin-bottom:6px}#previa b{width:100%;font-size:14px;color:#ffd98a}#previa button{min-height:44px;padding:0 15px;border-radius:24px;background:rgba(255,244,230,.16);border:1.500px solid rgba(255,244,230,.5);font-weight:800;font-size:14px;opacity:.45}.ready #previa button{opacity:1}
+@media(prefers-reduced-motion:reduce){#hint svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="track"></div><div id="big"></div><div id="small"></div>
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <div id="ui">
+    <div id="top"><div id="bars"></div><div id="row"><span id="cap"></span>
+      <button class="ic" id="prev" aria-label="Apartado anterior"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="ic" id="next" aria-label="Apartado siguiente"><svg width="22" height="22" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="ic" id="mute" aria-label="Silenciar"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="#fff"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button></div></div>
+    <div id="hint"><svg width="26" height="22" viewBox="0 0 26 22"><path d="m5 11 8-7 8 7M5 19l8-7 8 7"/></svg><span>Desliza hacia arriba</span></div>
+    <div id="zona"><button class="btn" id="jugar">Jugar</button><span>o sigue deslizando</span></div>
+    <div id="juego"><div id="marca"><span id="golpes">Golpe 1</span><button id="salir">Salir</button></div><div id="aviso" role="status"><div><span id="av"></span><span id="av2"></span></div></div>
+      <div id="finj"><p id="ft"></p><p id="fp"></p><div><button class="btn" id="otra">Otra vez</button><button class="btn" id="seguir">Seguir</button></div></div></div>
+    <div id="end"><button class="btn" id="again">Verlo otra vez</button></div>
+  </div>
+  <div id="start"><h1>Marina, esto es nuestro año</h1><p>Sube el volumen y ve deslizando. Si paras, se para contigo.</p><button class="btn" id="go"><i id="load"></i><span class="l">Cargando…</span><span class="r">Toca para empezar</span></button><p id="fail">Este navegador no puede con el 3D. Prueba con Safari o Chrome actualizados.</p></div>
+</main>
+<div id="lost"><p>El móvil se ha quedado sin aire un momento.</p><button class="btn" id="re">Seguir por donde iba</button></div>
+<script>const VER='10',FOTOS=['alpaca1','alpaca2','alpaca3','alpaca4','alpaca5','ano1','ano2','ano3','ano4','ano5','ano6','ano7','badbunny','badbunny2','balbino','bigote','cadiz1','cadiz2','cama1','cama2','cupra','golf','gps1','gps2','granada','hamburguesa','malaga1','malaga2','melendi','mosaico','pizza1','pizza2','pizza3','pizza4','sevilla','sushi1','sushi2','sushi3','tacos','tinto','vagua','vfuera'];window.PREVIA=1;</script>
+<script src="film.js?v=10"></script>
+</body>
+</html>
